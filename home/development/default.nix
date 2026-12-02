@@ -7,6 +7,5 @@
     ./vscodium.nix
     ./intellij.nix
     ./claude-code.nix
-    ./antigravity.nix
   ];
 }

@@ -40,7 +40,6 @@
       "development/vscodium.nix"
     ];
     workstation = [
-      "development/antigravity.nix"
       "creative"
       "musik"
     ];
