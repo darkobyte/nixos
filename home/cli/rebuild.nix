@@ -34,7 +34,7 @@ let
     git add -A
 
     echo ":: building $host"
-    sudo nixos-rebuild switch --flake ".#$host"
+    sudo nixos-rebuild switch --impure --flake ".#$host"
 
     if (( ! push )); then
       echo ":: build ok, not pushing (changes left staged)"

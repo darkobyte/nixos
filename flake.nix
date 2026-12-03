@@ -84,6 +84,8 @@
             ];
           }
           ./hosts/${name}
+          # Machine-local, unpublished settings (needs --impure): /etc/nixos/local/<host>.nix
+          { imports = lib.optional (builtins.pathExists /etc/nixos/local/${name}.nix) /etc/nixos/local/${name}.nix; }
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

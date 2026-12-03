@@ -15,3 +15,6 @@ result-*
 
 # Claude Code
 .claude/
+
+# Machine-local, unpublished NixOS settings (loaded via /etc/nixos/local/<host>.nix)
+local/
