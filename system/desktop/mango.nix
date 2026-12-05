@@ -28,7 +28,7 @@ in
 {
   # MangoWC - Wayland compositor based on dwl + scenefx (blur, shadows, rounded corners).
   # Also sets up the mango portal config (wlr for screencast/screenshot, gtk for the rest).
-  programs.mangowc.enable = true;
+  programs.mango.enable = true;
 
   xdg.portal.config.common.default = [ "gtk" ];
 

@@ -66,7 +66,6 @@ in
         };
 
         # Silent boot: no kernel/systemd text before the splash or between it and the greeter
-        initrd.verbose = false;
         consoleLogLevel = 3;
         kernelParams = [
           "quiet"
@@ -79,8 +78,6 @@ in
     })
 
     {
-      # Starts Plymouth as early as possible in the initrd
-      boot.initrd.systemd.enable = true;
 
       # Ways out if boot hangs behind the splash:
       # - Esc on the splash switches to the boot log at any time (Plymouth built-in)
