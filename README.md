@@ -27,8 +27,8 @@ The desktop runs on the Mango Wayland compositor with the Noctalia shell.
 ## Usage
 
 ```sh
-sudo nixos-rebuild switch --flake .#laptop
-sudo nixos-rebuild switch --flake .#workstation
+sudo nixos-rebuild switch --impure --flake .#laptop
+sudo nixos-rebuild switch --impure --flake .#workstation
 ```
 
 ## Users

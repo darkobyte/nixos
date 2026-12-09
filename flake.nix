@@ -2,10 +2,10 @@
   description = "PULSAR - Systemic Modular NixOS Infrastructure & Deployment Framework";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -84,8 +84,25 @@
             ];
           }
           ./hosts/${name}
-          # Machine-local, unpublished settings (needs --impure): /etc/nixos/local/<host>.nix
-          { imports = lib.optional (builtins.pathExists /etc/nixos/local/${name}.nix) /etc/nixos/local/${name}.nix; }
+          # Machine-local, unpublished settings: /etc/nixos/local/<host>.nix (gitignored, so it
+          # needs --impure). Without --impure, pathExists silently returns false and the file
+          # would be dropped (that once killed SSH/WoL), so fail loudly instead. Hosts listed in
+          # requireLocal also fail if the file is missing.
+          {
+            imports =
+              let
+                file = /etc/nixos/local/${name}.nix;
+                requireLocal = [ "workstation" ];
+              in
+              if !(builtins ? currentSystem) then
+                throw "${name}: build with --impure (or use `rebuild ${name}`), otherwise /etc/nixos/local/${name}.nix is silently ignored"
+              else if builtins.pathExists file then
+                [ file ]
+              else if lib.elem name requireLocal then
+                throw "${name}: /etc/nixos/local/${name}.nix is missing (ha-power: SSH + Wake-on-LAN)"
+              else
+                [ ];
+          }
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
