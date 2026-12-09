@@ -9,6 +9,7 @@
     ../../system/development
     ../../system/gaming
     ../../system/hardware/bluetooth.nix
+    ../../system/privacy
   ];
 
   networking.hostName = "dumbledore";

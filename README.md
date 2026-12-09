@@ -41,6 +41,7 @@ account is removed on the next rebuild (the home folder stays on disk).
 {
   admin = false;                                  # sudo + `rebuild`
   initialPassword = "changeme";                   # first login only, then `passwd`
+  wallpaper = "default.jpg";                      # optional, from assets/wallpapers/
   apps = [ "entertainment/discord.nix" ];         # on every host below (paths under home/)
   hosts = { laptop = [ ]; workstation = [ "gaming" ]; };  # per-host extras
 }
@@ -49,5 +50,9 @@ account is removed on the next rebuild (the home folder stays on disk).
 Everyone gets the base from `home/default.nix`: the Mango + Noctalia desktop, CLI, Firefox,
 Nemo and the standard folders. Steam and Docker are enabled on a host only when a user there
 has `gaming` / `development` apps.
+
+`ghost = true` (plus a fixed `uid`) makes an amnesic account, see `users/ghost.nix` and
+`system/privacy/ghost.nix`: home in RAM and wiped at logout, all traffic forced through Tor
+(obfs4 / Snowflake bridges) or blocked, random MAC address. `ghost-check` verifies it after login.
 
 Before using this on another machine, change `owner` in `flake.nix` and `networking.hostName` in `hosts/<name>/default.nix`, add your own `users/<name>.nix`, and replace `hardware-configuration.nix` with your own.

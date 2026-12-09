@@ -9,6 +9,7 @@
     ../../system/development
     ../../system/gaming
     ../../system/hardware
+    ../../system/privacy
   ];
 
   networking.hostName = "dumbledore";

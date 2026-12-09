@@ -1,6 +1,18 @@
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, user, ... }:
 let
   noctalia = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+  # Per-account wallpaper: `wallpaper = "<file>"` in users/<name>.nix (from assets/wallpapers/).
+  # Without it the shared default from config/noctalia/config.toml is used.
+  configToml = ../../config/noctalia/config.toml;
+  settings =
+    if user ? wallpaper then
+      builtins.replaceStrings
+        [ ''path = "/etc/pulsar/wallpaper.jpg"'' ]
+        [ ''path = "${../../assets/wallpapers + "/${user.wallpaper}"}"'' ]
+        (builtins.readFile configToml)
+    else
+      configToml;
 in
 {
   imports = [ inputs.noctalia.homeModules.default ];
@@ -12,7 +24,7 @@ in
     enable = true;
     package = noctalia;
     systemd.enable = true;
-    settings = ../../config/noctalia/config.toml;
+    inherit settings;
   };
 
   # Minimal monochrome palette shared by bar, launcher, clipboard, panels and lock screen.
