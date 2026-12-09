@@ -179,7 +179,7 @@ lib.mkIf (ghosts != { }) {
   boot.tmp.useTmpfs = true;
 
   # Logs only in RAM (gone after reboot) – they would include these accounts' app output
-  services.journald.storage = "volatile";
+  services.journald.settings.Journal.Storage = "volatile";
 
   # A crashing app would otherwise dump its memory to /var/lib/systemd/coredump
   systemd.coredump.settings.Coredump.Storage = "none";
