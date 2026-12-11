@@ -25,6 +25,7 @@
     "development/zed.nix"
     "development/intellij.nix"
     "development/claude-code.nix"
+    "development/antigravity.nix"
     "languages"
     "gaming"
   ];
