@@ -35,4 +35,8 @@
   # no fingerprint support and needs the password to unlock the GNOME keyring.
   security.pam.services.login.fprintAuth = false;
   security.pam.services.greetd.fprintAuth = false;
+
+  # Twingate zero-trust VPN client (daemon + `twingate` CLI): reach the home LAN from
+  # anywhere. Laptop only; the workstation is the target, not a client. Run `sudo twingate setup` once
+  services.twingate.enable = true;
 }
