@@ -10,6 +10,8 @@
     ../../system/gaming
     ../../system/hardware/bluetooth.nix
     ../../system/privacy
+    ../../system/services/remote-access.nix
+    ../../system/desktop/autologin.nix
   ];
 
   networking.hostName = "dumbledore";
