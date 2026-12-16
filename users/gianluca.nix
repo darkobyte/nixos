@@ -39,6 +39,7 @@
       "office/pdfcraft.nix"
       "development/hdl.nix"
       "development/vscodium.nix"
+      "network/moonlight.nix"
     ];
     workstation = [
       "creative"
