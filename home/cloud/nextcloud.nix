@@ -13,4 +13,18 @@
 
   # Start after the Noctalia bar so the tray icon has a host to register with
   systemd.user.services.nextcloud-client.Unit.After = [ "noctalia.service" ];
+
+  # Wait until the login keyring is unlocked before starting. After a normal login the
+  # greeter unlocks it right away; after the boot-time autologin (system/desktop/autologin.nix)
+  # it happens when the lock screen is unlocked (PAM "login" -> pam_gnome_keyring). Without
+  # this, Nextcloud asks for the keyring password in a popup.
+  systemd.user.services.nextcloud-client.Service = {
+    ExecStartPre = "${pkgs.writeShellScript "wait-for-keyring" ''
+      until [ "$(${pkgs.systemd}/bin/busctl --user get-property org.freedesktop.secrets \
+          /org/freedesktop/secrets/collection/login org.freedesktop.Secret.Collection Locked 2>/dev/null)" = "b false" ]; do
+        sleep 2
+      done
+    ''}";
+    TimeoutStartSec = "infinity";
+  };
 }
