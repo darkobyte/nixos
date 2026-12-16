@@ -11,4 +11,7 @@
       allowPing = true;
     };
   };
+
+  # Twingate zero-trust VPN client (daemon + `twingate` CLI); run `sudo twingate setup` once
+  services.twingate.enable = true;
 }
