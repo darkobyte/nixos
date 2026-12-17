@@ -28,6 +28,13 @@ in
     autoStart = true;
     capSysAdmin = true;     # KMS capture fallback; wlroots screencopy works without it
     openFirewall = false;   # ports opened below, only on the LAN card
+    # Web UI is opened via LAN IP / hostname (also through Twingate), not just localhost:
+    # without these origins the CSRF check blocks PIN pairing.
+    settings.csrf_allowed_origins = lib.concatStringsSep "," [
+      "https://192.168.2.5:47990"
+      "https://dumbledore:47990"
+      "https://dumbledore.local:47990"
+    ];
   };
 
   networking.firewall.interfaces.${lan} = {
