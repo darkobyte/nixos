@@ -16,7 +16,6 @@ in
     # Build tools required for compiling native npm addons (node-gyp)
     gnumake
     gcc
-    python3
   ];
 
   home.sessionVariables = {

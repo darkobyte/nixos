@@ -6,7 +6,6 @@
     gnumake
     cmake
     pkg-config
-    python3
     rustup
     go
     ninja
