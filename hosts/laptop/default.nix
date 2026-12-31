@@ -35,16 +35,4 @@
   # no fingerprint support and needs the password to unlock the GNOME keyring.
   security.pam.services.login.fprintAuth = false;
   security.pam.services.greetd.fprintAuth = false;
-
-  # Twingate zero-trust VPN client (daemon + `twingate` CLI): reach the home LAN from
-  # anywhere. Laptop only; the workstation is the target, not a client. Run `sudo twingate setup` once
-  services.twingate.enable = true;
-
-  # Twingate and Tailscale both live in 100.64.0.0/10 (CGNAT):
-  # - accept-dns=false: Twingate already claims all DNS (~.); MagicDNS competing broke resolution.
-  #   Tailnet peers stay reachable by IP.
-  # - netfilter-mode=off: Tailscale's ts-input chain drops any 100.64/10 source not on tailscale0,
-  #   which silently drops replies from Twingate's DNS (100.95.0.25x) → no internet while TS is up.
-  #   The regular NixOS firewall still applies.
-  services.tailscale.extraSetFlags = [ "--accept-dns=false" "--netfilter-mode=off" ];
 }
