@@ -39,4 +39,8 @@
   # Twingate zero-trust VPN client (daemon + `twingate` CLI): reach the home LAN from
   # anywhere. Laptop only; the workstation is the target, not a client. Run `sudo twingate setup` once
   services.twingate.enable = true;
+
+  # Twingate already claims all DNS (~.) on this host; letting Tailscale's MagicDNS
+  # compete with it broke name resolution entirely. Tailnet peers stay reachable by IP.
+  services.tailscale.extraSetFlags = [ "--accept-dns=false" ];
 }
