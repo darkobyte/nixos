@@ -11,4 +11,7 @@
       allowPing = true;
     };
   };
+
+  # Tailscale mesh VPN (run `sudo tailscale up` once to log in)
+  services.tailscale.enable = true;
 }
